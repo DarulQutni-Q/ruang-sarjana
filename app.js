@@ -33,9 +33,14 @@ const VIEW_ICONS = {
 };
 const icon = v => `<svg viewBox="0 0 24 24" aria-hidden="true">${VIEW_ICONS[v]||""}</svg>`;
 function productPhoto(p){
+  if(/toga/i.test(p.name)) return "assets/toga.jpg";
+  if(/selempang/i.test(p.name)) return "assets/selempang.jpg";
+  if(/nametag/i.test(p.name)) return "assets/nametag.jpg";
+  if(/sticker/i.test(p.name)) return "assets/sticker.jpg";
+  if(/dasi/i.test(p.name)) return "assets/dasi.jpg";
   if(p.photo) return p.photo;
-  if(/jas|kemeja|celana|dasi/i.test(p.name)) return "assets/jas.jpg";
-  if(/kebaya|toga/i.test(p.name)) return "assets/kebaya.jpg";
+  if(/jas|kemeja|celana/i.test(p.name)) return "assets/jas.jpg";
+  if(/kebaya/i.test(p.name)) return "assets/kebaya.jpg";
   if(/sepatu/i.test(p.name)) return "assets/sepatu.jpg";
   if(p.cat==="Jasa") return "assets/kasir.jpg";
   return "assets/aksesoris.jpg";
@@ -153,7 +158,15 @@ function avatar(name){
 
 /* ---------- landing catalog ---------- */
 function renderCatalog(){
-  const featured = db.products.filter(p=>catalogCat==="Semua"||p.cat===catalogCat).slice(0,8);
+  const pool = db.products.filter(p=>catalogCat==="Semua"||p.cat===catalogCat);
+  const groups = new Map();
+  pool.forEach(p=>{ if(!groups.has(p.name)) groups.set(p.name,[]); groups.get(p.name).push(p); });
+  const featured = [];
+  for(let i=0; featured.length<8; i++){
+    let added=false;
+    for(const g of groups.values()){ if(g[i] && featured.length<8){ featured.push(g[i]); added=true; } }
+    if(!added) break;
+  }
   $("#catalog-grid").innerHTML = featured.map(p=>{
     const avail = availableNow(p);
     const ok = avail===null || avail>0;
@@ -171,9 +184,8 @@ function renderCatalog(){
   const stockEl=$("#hero-stock"), schedEl=$("#hero-schedule");
   if(stockEl){
     stockEl.innerHTML = db.products.filter(p=>p.photo).slice(0,3).map(p=>{
-      const avail=availableNow(p), total=p.stock||avail||1;
-      const pct=avail===null?100:Math.max(4,Math.round(avail/total*100));
-      return `<div class="float-row"><span class="float-row-name">${esc(p.name)} ${esc(p.size)}</span><span class="float-bar"><i style="width:${pct}%"></i></span><span class="float-row-num">${avail===null?"Ada":avail+" "+esc(p.unit)}</span></div>`;
+      const avail=availableNow(p);
+      return `<div class="float-row"><span class="float-row-name"><i class="dot-ok" aria-hidden="true"></i>${esc(p.name)} ${esc(p.size)}</span><span class="float-row-num">${avail===null?"Ada":avail+" "+esc(p.unit)}</span></div>`;
     }).join("");
   }
   if(schedEl){
@@ -784,6 +796,9 @@ $$(".cat-btn").forEach(b=>b.addEventListener("click",()=>{
   els.forEach(e=>io.observe(e));
 })();
 
+const _tb=$("#topbar");
+if(_tb){ const onScroll=()=>_tb.classList.toggle("scrolled",scrollY>8); addEventListener("scroll",onScroll,{passive:true}); onScroll(); }
+const _y=$("#year"); if(_y) _y.textContent=new Date().getFullYear();
 save();
 renderCatalog();
 route();
