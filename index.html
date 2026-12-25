@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ruang Sarjana, sewa perlengkapan wisuda dekat UNIMAL</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Ruang Sarjana, Blang Pulo dekat Universitas Malikussaleh. Sewa perlengkapan wisuda, percetakan dan sablon, konveksi, selempang dan nametag.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============ LANDING ============ -->
+<div id="landing">
+ <div class="sheet">
+  <header class="topbar">
+    <a class="wordmark" href="#landing" aria-label="Ruang Sarjana, ke atas">
+      <span class="wordmark-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="wordmark-text">ruang sarjana</span>
+    </a>
+    <nav class="topnav" aria-label="Navigasi halaman">
+      <a href="#layanan">Layanan</a>
+      <a href="#katalog">Katalog</a>
+      <a href="#cara-sewa">Cara sewa</a>
+      <a href="#lokasi">Lokasi</a>
+    </nav>
+    <div class="topbar-actions">
+      <a class="topbar-signin" href="https://wa.me/6282173916066" target="_blank" rel="noopener">Chat CS</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <!-- kartu melayang kiri atas: catatan ketentuan -->
+      <aside class="float-card float-note" aria-label="Ketentuan sewa ringkas">
+        <span class="pin" aria-hidden="true"></span>
+        <p id="float-note-text">Ambil H-1 mulai 14.00, kembali hari H maks 21.00. Jaminan KTP, SIM, atau deposit.</p>
+        <span class="float-note-check" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg>
+        </span>
+      </aside>
+
+      <!-- kartu melayang kanan atas: jadwal ambil dari data -->
+      <aside class="float-card float-schedule" aria-label="Jadwal ambil dan kembali">
+        <div class="float-head"><strong>Jadwal sewa</strong><span>Hari ini</span></div>
+        <div id="hero-schedule"></div>
+      </aside>
+
+      <div class="hero-center">
+        <span class="hero-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <h1 id="hero-title">Aman lulusnya.<br><span class="hero-grey">Tenang prosesnya.</span></h1>
+        <p class="hero-sentence">Sewa perlengkapan wisuda, cetak, sablon, dan konveksi di satu tempat dekat UNIMAL.</p>
+        <div class="segmented" role="tablist" aria-label="Ketentuan sewa">
+          <button type="button" class="seg-btn on" data-note="Ambil H-1 mulai 14.00, kembali hari H maks 21.00. Jaminan KTP, SIM, atau deposit.">Ambil H-1, 14.00</button>
+          <button type="button" class="seg-btn" data-note="Kembali hari H setelah pemakaian, batas maksimal jam 21.00. Tanpa perlu dicuci, laundry urusan kami.">Kembali maks 21.00</button>
+          <button type="button" class="seg-btn" data-note="Jaminan KTP atau SIM yang masih berlaku, atau deposit sebesar 3 kali harga sewa.">Jaminan KTP/SIM/deposit</button>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-accent" href="https://wa.me/6282173916066?text=Halo%20Ruang%20Sarjana%2C%20saya%20mau%20tanya%20ketersediaan%20barang%20sewa." target="_blank" rel="noopener">Chat WhatsApp CS</a>
+          <a class="btn btn-outline" href="#katalog">Lihat katalog</a>
+        </div>
+      </div>
+
+      <!-- kartu melayang kiri bawah: stok tersedia dari data -->
+      <aside class="float-card float-stock" aria-label="Stok tersedia">
+        <div class="float-head"><strong>Stok tersedia</strong><span>Diperbarui toko</span></div>
+        <div id="hero-stock"></div>
+      </aside>
+
+      <!-- kartu melayang kanan bawah: kanal kontak -->
+      <aside class="float-card float-channels" aria-label="Kanal kontak">
+        <div class="float-head"><strong>Hubungi kami</strong><span>3 kanal</span></div>
+        <div class="channel-row">
+          <a class="channel-tile" href="https://wa.me/6282173916066" target="_blank" rel="noopener" aria-label="WhatsApp Customer Service">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z"/><path d="M8.5 9.5c0 3.5 2.5 6 6 6l1.5-1.5-2.5-1.5-1 .8a5.4 5.4 0 0 1-2.3-2.3l.8-1L9.5 7.5Z"/></svg>
+            <span>WhatsApp</span>
+          </a>
+          <span class="channel-tile" aria-label="Instagram ruang.sarjana">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg>
+            <span>Instagram</span>
+          </span>
+          <span class="channel-tile" aria-label="TikTok ruang.sarjana">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4v10.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 4c.5 2.5 2 4 4.5 4.5"/></svg>
+            <span>TikTok</span>
+          </span>
+        </div>
+        <p class="float-foot">@ruang.sarjana di Instagram dan TikTok</p>
+      </aside>
+    </section>
+
+    <section class="section reveal" id="layanan" aria-labelledby="layanan-title">
+      <div class="section-head">
+        <h2 id="layanan-title">Semua kebutuhan wisuda, <span class="hero-grey">satu alamat.</span></h2>
+        <p>Empat layanan untuk mahasiswa, dari perlengkapan hari H sampai cetakan dan jahitan.</p>
+      </div>
+      <div class="service-grid">
+        <article class="service-tile">
+          <img src="assets/kebaya.jpg" alt="Kebaya sewa di rak toko" loading="lazy">
+          <div class="service-body">
+            <h3>Sewa perlengkapan wisuda</h3>
+            <p>Jas, toga, kebaya, sepatu formal, dan perlengkapan acara kampus dengan jaminan yang jelas.</p>
+            <a href="https://wa.me/6282173916066?text=Halo%20Ruang%20Sarjana%2C%20saya%20mau%20cek%20stok%20sewa%20perlengkapan%20wisuda." target="_blank" rel="noopener">Cek stok sewa</a>
+          </div>
+        </article>
+        <article class="service-tile">
+          <img src="assets/kasir.jpg" alt="Area kasir dan layanan cetak Ruang Sarjana" loading="lazy">
+          <div class="service-body">
+            <h3>Percetakan dan sablon</h3>
+            <p>Cetak dan sablon sesuai pesanan untuk kuliah, organisasi, dan acara.</p>
+            <a href="https://wa.me/6282173916066?text=Halo%20Ruang%20Sarjana%2C%20saya%20mau%20tanya%20percetakan%20dan%20sablon." target="_blank" rel="noopener">Tanya CS</a>
+          </div>
+        </article>
+        <article class="service-tile">
+          <img src="assets/depan-toko.jpg" alt="Tampak depan toko dengan banner konveksi" loading="lazy">
+          <div class="service-body">
+            <h3>Konveksi</h3>
+            <p>Jahitan pakaian sesuai kebutuhan dan ukuran, rapi dan kuat untuk dipakai berulang.</p>
+            <a href="https://wa.me/6282173916066?text=Halo%20Ruang%20Sarjana%2C%20saya%20mau%20tanya%20konveksi." target="_blank" rel="noopener">Tanya CS</a>
+          </div>
+        </article>
+        <article class="service-tile">
+          <img src="assets/aksesoris.jpg" alt="Aksesori wisuda di etalase toko" loading="lazy">
+          <div class="service-body">
+            <h3>Selempang, nametag, sticker</h3>
+            <p>Pelengkap wisuda dan acara yang dijual langsung di toko.</p>
+            <a href="https://wa.me/6282173916066?text=Halo%20Ruang%20Sarjana%2C%20saya%20mau%20tanya%20selempang%20dan%20nametag." target="_blank" rel="noopener">Tanya CS</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section reveal" id="katalog" aria-labelledby="katalog-title">
+      <div class="section-head">
+        <h2 id="katalog-title">Katalog pilihan</h2>
+        <p>Stok berubah tiap hari, terutama musim wisuda. Konfirmasi dulu ke CS sebelum datang.</p>
+      </div>
+      <div class="catalog-filter" role="tablist" aria-label="Filter katalog">
+        <button type="button" class="cat-btn on" data-cat="Semua">Semua</button>
+        <button type="button" class="cat-btn" data-cat="Sewa">Sewa</button>
+        <button type="button" class="cat-btn" data-cat="Jual">Jual</button>
+        <button type="button" class="cat-btn" data-cat="Jasa">Jasa</button>
+      </div>
+      <div class="catalog-grid" id="catalog-grid">
+        <p class="catalog-fallback">Katalog dimuat dari data stok toko. Kalau tidak muncul, tanya langsung ke CS di 0821 7391 6066.</p>
+      </div>
+    </section>
+
+    <section class="section reveal" id="cara-sewa" aria-labelledby="cara-title">
+      <div class="section-head">
+        <h2 id="cara-title">Cara sewa</h2>
+        <p>Empat langkah, tanpa bolak-balik.</p>
+      </div>
+      <ol class="steps">
+        <li><span class="step-num">1</span><h3>Chat CS, cek stok</h3><p>Sebut barang dan ukuran yang dicari, CS cek ketersediaan dan jadwalnya.</p></li>
+        <li><span class="step-num">2</span><h3>Ambil H-1 mulai 14.00</h3><p>Bawa KTP atau SIM yang masih berlaku sebagai jaminan, atau deposit sebesar 3 kali harga sewa.</p></li>
+        <li><span class="step-num">3</span><h3>Pakai di hari H</h3><p>Jaga barangnya baik-baik selama masa pemakaian.</p></li>
+        <li><span class="step-num">4</span><h3>Kembali maks 21.00</h3><p>Barang dicek kelengkapan dan kondisinya, jaminan langsung dikembalikan. Laundry urusan kami.</p></li>
+      </ol>
+    </section>
+
+    <section class="section rules reveal" aria-labelledby="regulasi-title">
+      <figure class="rules-photo">
+        <img src="assets/poster-sop.jpg" alt="Poster regulasi pengambilan dan pemulangan barang sewa Ruang Sarjana" loading="lazy">
+        <figcaption>Poster regulasi yang terpasang di toko.</figcaption>
+      </figure>
+      <div class="rules-copy">
+        <div class="section-head">
+          <h2 id="regulasi-title">Regulasi sewa</h2>
+          <p>Ringkasan poster resmi di toko.</p>
+        </div>
+        <ul class="rules-list">
+          <li><strong>Pengambilan</strong><span>Paling cepat H-1 jam 14.00 dari waktu pemakaian.</span></li>
+          <li><strong>Jaminan</strong><span>KTP atau SIM berlaku, dikembalikan saat barang kembali. Tanpa itu, deposit 3 kali harga sewa.</span></li>
+          <li><strong>Pengembalian</strong><span>Hari H setelah pemakaian, batas maksimal jam 21.00, tanpa perlu dicuci.</span></li>
+          <li><strong>Kondisi barang</strong><span>Wajib kembali lengkap seperti saat diterima. Kerusakan, noda berat, sobek, atau kehilangan aksesori dikenai biaya penggantian.</span></li>
+          <li><strong>Denda keterlambatan</strong><span>Tanpa keterangan dihitung dari nominal sewa dan jumlah hari terlambat. Dengan keterangan, disesuaikan bersama Admin CS lewat WhatsApp.</span></li>
+          <li><strong>Pengecekan</strong><span>Setiap barang kembali dicek kelengkapan, kondisi fisik, dan kebersihannya.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="location reveal" id="lokasi" aria-labelledby="lokasi-title">
+      <div class="location-copy">
+        <h2 id="lokasi-title">Dekat kampus,<br><span class="hero-grey">gampang dicari.</span></h2>
+        <address>
+          Jalan Medan-Banda Aceh, Blang Pulo,<br>
+          Muara Satu, Lhokseumawe<br>
+          Cabang dekat Universitas Malikussaleh
+        </address>
+        <ul class="contact-list">
+          <li><span>Customer Service</span><a href="https://wa.me/6282173916066" target="_blank" rel="noopener">0821 7391 6066</a></li>
+          <li><span>Admin Operasional</span><a href="https://wa.me/6282164978345" target="_blank" rel="noopener">0821 6497 8345</a></li>
+          <li><span>Instagram dan TikTok</span><span class="contact-plain">@ruang.sarjana</span></li>
+        </ul>
+      </div>
+      <figure class="location-photo">
+        <img src="assets/depan-toko.jpg" alt="Tampak depan toko Ruang Sarjana dengan banner konveksi lengkap siswa dan mahasiswa" loading="lazy">
+        <figcaption>Tampak depan toko, banner konveksi lengkap siswa dan mahasiswa.</figcaption>
+      </figure>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span class="wordmark-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <p>Ruang Sarjana, CV Ruang Karya Merdeka. Berdiri Juli 2023.</p>
+  </footer>
+ </div>
+</div>
+
+<!-- ============ SISTEM INTERNAL ============ -->
+<div id="app" hidden>
+  <aside class="app-side">
+    <div class="app-brand">
+      <span class="wordmark-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <div><strong>ruang sarjana</strong><span>Sistem toko</span></div>
+    </div>
+    <div class="role-picker"><span>Masuk sebagai</span><strong id="role-label">-</strong></div>
+    <p class="role-note" id="role-note"></p>
+    <nav class="app-nav" id="app-nav" aria-label="Menu sistem"></nav>
+    <div class="app-side-foot">
+      <button class="btn btn-outline btn-block btn-sm" type="button" id="logout">Keluar</button>
+      <button class="btn btn-ghost btn-block btn-sm" type="button" id="reset-demo">Reset data demo</button>
+    </div>
+  </aside>
+  <main class="app-main">
+    <div class="demo-bar">
+      <strong>Data contoh demo, harga contoh.</strong>
+      <span>Belum terhubung ke database toko. Perubahan tersimpan di browser ini saja.</span>
+      <button class="btn btn-outline btn-sm logout-mobile" type="button" id="logout-mobile">Keluar</button>
+    </div>
+    <div id="view"></div>
+  </main>
+</div>
+
+
+<!-- login karyawan, hanya dibuka lewat alamat khusus -->
+<div id="login" hidden>
+  <form class="login-card" id="login-form" autocomplete="off">
+    <span class="wordmark-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <h1>Login karyawan</h1>
+    <p class="login-sub">Khusus karyawan dan admin Ruang Sarjana. Halaman ini tidak ditautkan dari halaman toko.</p>
+    <label class="field"><span>Peran</span>
+      <select id="login-role" required>
+        <option value="owner">Owner</option>
+        <option value="finance">Tim Finance</option>
+        <option value="kasir">Kasir</option>
+        <option value="karyawan">Karyawan toko</option>
+        <option value="cs">Customer Service</option>
+      </select>
+    </label>
+    <label class="field"><span>PIN demo</span>
+      <input id="login-pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" placeholder="Masukkan PIN" required>
+    </label>
+    <p class="login-error" id="login-error" role="alert" hidden>PIN salah untuk peran itu. Coba lagi.</p>
+    <button class="btn btn-accent btn-block" type="submit">Masuk</button>
+    <a class="login-back" href="#" id="login-back">Kembali ke halaman toko</a>
+    <p class="login-note">PIN demo untuk presentasi, bukan pengaman sungguhan. Data di sini hanya data contoh.</p>
+  </form>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>
