@@ -778,24 +778,6 @@ $$(".cat-btn").forEach(b=>b.addEventListener("click",()=>{
   catalogCat=b.dataset.cat; renderCatalog();
 }));
 (function(){
-  const hero=$(".hero"); if(!hero) return;
-  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const fine=matchMedia("(pointer: fine)").matches;
-  if(reduce||!fine) return;
-  const cards=$$(".float-card",hero).map((el,i)=>({el,depth:[4,5,3,4][i]||10,rot:parseFloat(getComputedStyle(el).getPropertyValue("--rot"))||[-3,3,1.5,-2][i]||0}));
-  let raf=null;
-  hero.addEventListener("mousemove",e=>{
-    if(innerWidth<=900) return;
-    const r=hero.getBoundingClientRect();
-    const dx=(e.clientX-r.left)/r.width-.5, dy=(e.clientY-r.top)/r.height-.5;
-    if(raf) cancelAnimationFrame(raf);
-    raf=requestAnimationFrame(()=>cards.forEach(c=>{
-      c.el.style.transform=`translate(${(-dx*c.depth).toFixed(1)}px,${(-dy*c.depth).toFixed(1)}px) rotate(${c.rot}deg)`;
-    }));
-  });
-  hero.addEventListener("mouseleave",()=>cards.forEach(c=>{c.el.style.transform="";}));
-})();
-(function(){
   const els=$$(".reveal"); if(!els.length) return;
   if(matchMedia("(prefers-reduced-motion: reduce)").matches){ els.forEach(e=>e.classList.add("in")); return; }
   const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} }),{threshold:.12});

@@ -458,3 +458,36 @@ body{background:var(--white)}
   .catalog-grid{gap:22px 14px}
   .service-main h3{font-size:15.5px}
 }
+
+/* ---------- logo resmi + palet merah-oranye-amber ---------- */
+:root{
+  --brand-red:#d61d08;--brand-orange:#e3570c;--brand-amber:#f8ad14;
+  --brand-grad:linear-gradient(135deg,var(--brand-red) 0%,var(--brand-orange) 52%,#ef711c 78%,var(--brand-amber) 130%);
+  --accent:#e3570c;--accent-dark:#c93a08;--accent-soft:#fff0e4;--amber:#e8890c;
+  --row-sel:#fff7f0;
+}
+.logo-tile{display:inline-grid;place-items:center;width:38px;height:38px;flex:none;border-radius:10px;background:var(--brand-grad);padding:6px 5px}
+.logo-tile img{width:100%;height:auto}
+.footer .logo-tile{width:34px;height:34px}
+.app-brand .logo-tile{width:40px;height:40px}
+.hero-logo{display:inline-grid;place-items:center;width:min(300px,78vw);border-radius:20px;background:var(--brand-grad);padding:26px 34px;margin-bottom:34px;box-shadow:0 16px 38px rgba(227,87,12,.28)}
+.hero-logo img{width:100%;height:auto}
+.login-logo{display:grid;place-items:center;border-radius:16px;background:var(--brand-grad);padding:22px 30px}
+.login-logo img{width:min(240px,100%);height:auto}
+.btn-accent{background:var(--brand-grad);color:var(--white);border-color:transparent}
+.btn-accent:hover{background:linear-gradient(135deg,#c21806,#d94e0a 55%,#e8890c 130%)}
+.float-bar i,.quality-bar i{background:linear-gradient(90deg,var(--brand-orange),var(--brand-amber))}
+.float-note-check svg{background:var(--brand-grad)}
+.nav-count{background:var(--brand-grad)}
+.avatar{background:var(--accent-soft);color:var(--accent-dark)}
+tbody tr.selected{box-shadow:inset 0 0 0 1.5px var(--brand-orange);background:var(--row-sel)}
+.app-nav button.on{background:var(--accent-soft);color:var(--accent-dark)}
+.seg-btn.on{box-shadow:inset 0 0 0 1px var(--brand-orange)}
+:focus-visible{outline-color:var(--brand-orange)}
+@media(max-width:640px){.hero-logo{padding:20px 26px;margin-bottom:26px}.logo-tile{width:34px;height:34px}}
+
+/* hover hanya pada elemen itu sendiri, tanpa gerakan global */
+.float-card{transition:border-color .18s ease,box-shadow .18s ease}
+.float-card:hover{border-color:#f3c9ae;box-shadow:0 14px 34px rgba(227,87,12,.13),0 2px 6px rgba(20,20,20,.05)}
+.btn:hover,.service-tile:hover,.channel-tile:hover,.pos-item:hover{transform:none}
+.topnav a:hover,.row-cta:hover,.service-body a:hover,.catalog-item>a:hover{text-decoration:underline;text-underline-offset:3px}
