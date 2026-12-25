@@ -1,7 +1,20 @@
 # Ruang Sarjana
 
-Landing page Ruang Sarjana, toko sewa perlengkapan wisuda, percetakan, sablon, dan konveksi di Blang Pulo, Muara Satu, Lhokseumawe, dekat Universitas Malikussaleh.
+Web toko Ruang Sarjana di Blang Pulo, dekat Universitas Malikussaleh. Isinya halaman toko (layanan, katalog, cara sewa, regulasi, lokasi) dan demo sistem internal untuk tugas Manajemen dan Administrasi Basis Data.
 
-Di dalamnya juga ada demo sistem internal toko (stok, sewa, kasir, pengembalian, opname, kehadiran, laporan) untuk keperluan tugas Manajemen dan Administrasi Basis Data. Semua data di demo adalah data contoh, tersimpan di browser masing-masing, belum terhubung ke database toko. Akses sistem internal tidak ditautkan dari landing page.
+Demo sistemnya berisi modul stok, sewa, kasir, pengembalian, opname, kehadiran, dan laporan. Datanya data contoh dan tersimpan di browser, belum terhubung ke database toko.
 
-Jalankan lokal: `python3 -m http.server 8765`, lalu buka `http://localhost:8765/`.
+## Jalan lokal
+
+```sh
+python3 -m http.server 8765
+```
+
+Buka http://localhost:8765/
+
+## Struktur
+
+- `index.html` halaman toko dan sistem
+- `styles.css` tampilan
+- `app.js` logika dan data contoh
+- `assets/` foto toko dan logo

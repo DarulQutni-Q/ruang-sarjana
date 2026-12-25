@@ -491,3 +491,17 @@ tbody tr.selected{box-shadow:inset 0 0 0 1.5px var(--brand-orange);background:va
 .float-card:hover{border-color:#f3c9ae;box-shadow:0 14px 34px rgba(227,87,12,.13),0 2px 6px rgba(20,20,20,.05)}
 .btn:hover,.service-tile:hover,.channel-tile:hover,.pos-item:hover{transform:none}
 .topnav a:hover,.row-cta:hover,.service-body a:hover,.catalog-item>a:hover{text-decoration:underline;text-underline-offset:3px}
+
+/* layanan: grid 2x2, foto rasio tetap */
+.service-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 28px;border-top:none}
+.service-row{display:block;padding:0;border-bottom:none}
+.service-row img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:12px}
+.service-main{margin-top:16px}
+.service-main p{max-width:none}
+.service-row .row-cta{display:inline-block;margin-top:10px;padding:4px 0}
+.rules-photo img{aspect-ratio:4/3;object-fit:cover;object-position:top}
+.location-photo img{height:auto;aspect-ratio:16/10;object-fit:cover}
+@media(max-width:700px){
+  .service-list{grid-template-columns:minmax(0,1fr);gap:30px}
+  .service-row img{aspect-ratio:16/10}
+}
