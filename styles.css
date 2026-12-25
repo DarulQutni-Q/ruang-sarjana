@@ -329,9 +329,6 @@ tbody tr:last-child td{border-bottom:none}
 }
 
 /* interactive landing */
-.segmented{display:inline-flex;gap:2px;background:var(--seg);border-radius:999px;padding:3px;margin-top:26px}
-.seg-btn{border:none;background:transparent;border-radius:999px;padding:7px 15px;font-size:12.5px;font-weight:600;color:var(--muted);transition:background-color .15s ease,color .15s ease}
-.seg-btn.on{background:var(--white);color:var(--ink);box-shadow:var(--shadow-sm)}
 .catalog-filter{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
 .cat-btn{border:1px solid var(--border);background:var(--white);border-radius:999px;padding:8px 18px;font-size:13px;font-weight:600;color:var(--ink-2);transition:background-color .15s ease,color .15s ease,border-color .15s ease}
 .cat-btn:hover{border-color:var(--border-hover)}
@@ -345,14 +342,13 @@ tbody tr:last-child td{border-bottom:none}
 @media (max-width:900px){
   .float-note .pin,.float-note-check{display:none}
   .float-note{padding-bottom:20px}
-  .segmented{flex-wrap:wrap;justify-content:center;border-radius:18px}
-  .hero-actions .btn{white-space:nowrap}
+    .hero-actions .btn{white-space:nowrap}
 }
 @media (prefers-reduced-motion:reduce){
   .js .reveal{opacity:1;transform:none}
 }
 
-.btn:active,.cat-btn:active,.seg-btn:active{transform:translateY(0) scale(.98)}
+.btn:active,.cat-btn:active{transform:translateY(0) scale(.98)}
 .hero h1,.section-head h2{text-wrap:balance}
 
 /* login karyawan + mobile polish */
@@ -370,8 +366,7 @@ tbody tr:last-child td{border-bottom:none}
 .login-note{color:var(--muted);font-size:12px;line-height:1.5;margin:0;text-align:center}
 .role-picker strong{display:block;font-size:14px}
 .logout-mobile{display:none;margin-left:auto}
-.btn,.cat-btn,.seg-btn{min-height:44px}
-.topnav a,.topbar-signin{display:inline-flex;align-items:center;min-height:44px}
+.btn,.cat-btn,.topnav a,.topbar-signin{display:inline-flex;align-items:center;min-height:44px}
 @media (max-width:900px){
   .logout-mobile{display:inline-flex}
   .demo-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
@@ -390,9 +385,7 @@ tbody tr:last-child td{border-bottom:none}
   .catalog-item h3{font-size:14px}
   .service-grid{grid-template-columns:minmax(0,1fr)}
   .steps{grid-template-columns:minmax(0,1fr)}
-  .segmented{width:100%}
-  .seg-btn{flex:1;padding:7px 6px;font-size:11.5px}
-  .login-card{padding:28px 22px}
+      .login-card{padding:28px 22px}
 }
 
 /* ===== v4: full-bleed, hover kalem, anti kartu slop ===== */
@@ -409,7 +402,7 @@ body{background:var(--white)}
 /* hover: hanya warna/border/underline, tanpa gerak */
 .btn{transition:background-color .18s ease,border-color .18s ease,color .18s ease}
 .btn:hover{transform:none}
-.btn:active,.cat-btn:active,.seg-btn:active{transform:none}
+.btn:active,.cat-btn:active{transform:none}
 .float-card{transition:none}
 .float-card:hover{box-shadow:0 10px 30px rgba(20,20,20,.09),0 2px 6px rgba(20,20,20,.05)}
 .channel-tile{transition:border-color .18s ease,background-color .18s ease;box-shadow:none}
@@ -482,7 +475,6 @@ body{background:var(--white)}
 .avatar{background:var(--accent-soft);color:var(--accent-dark)}
 tbody tr.selected{box-shadow:inset 0 0 0 1.5px var(--brand-orange);background:var(--row-sel)}
 .app-nav button.on{background:var(--accent-soft);color:var(--accent-dark)}
-.seg-btn.on{box-shadow:inset 0 0 0 1px var(--brand-orange)}
 :focus-visible{outline-color:var(--brand-orange)}
 @media(max-width:640px){.hero-logo{padding:20px 26px;margin-bottom:26px}.logo-tile{width:34px;height:34px}}
 
@@ -630,4 +622,36 @@ html{scroll-behavior:smooth}
 @media (max-width:900px){
   .float-stock{width:auto}
   .location-wide img{aspect-ratio:16/10;object-position:center 58%}
+}
+
+
+/* ===== v7: hero satu pesan, tanpa kontrol tak terlihat =====
+   Tengah hero hanya logo, headline, satu kalimat, CTA seperti referensi
+   ChronoTask. Ketentuan terbaca langsung di catatan pojok, tidak ada
+   tombol yang mengubah elemen kecil di tempat lain. */
+.hero{min-height:min(780px,calc(100svh - 69px));padding:64px 24px 80px}
+.hero-logo{width:76px;height:76px;padding:15px;border-radius:21px;margin-bottom:28px}
+.hero-sentence{margin-top:20px}
+.hero-actions{margin-top:32px}
+.float-note{width:238px;padding:20px 20px 16px}
+.float-note-title{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--note-ink);opacity:.62;margin-bottom:10px}
+.float-note-list{list-style:none}
+.float-note-list li{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-top:1px solid rgba(74,67,16,.14);font-size:13.5px;line-height:1.4;color:var(--note-ink)}
+.float-note-list li:first-child{border-top:none;padding-top:0}
+.float-note-list strong{font-weight:700;flex:none}
+.float-note-list span{text-align:right;font-weight:500}
+@media (max-width:900px){
+  .hero{padding:48px 20px 40px}
+  .float-note{width:100%;max-width:420px;margin:26px auto 0;padding:18px 20px 12px;transform:none}
+}
+@media (max-width:640px){
+  .hero-logo{width:68px;height:68px;padding:13px;border-radius:19px;margin-bottom:24px}
+}
+
+/* v7.1 koreksi iterasi screenshot */
+.float-note{width:252px}
+@media (max-width:900px){
+  .float-note{width:100%}
+  .float-stock{width:100%;max-width:420px;margin:14px auto 0}
+  .hero h1{font-size:clamp(34px,9.6vw,54px)}
 }

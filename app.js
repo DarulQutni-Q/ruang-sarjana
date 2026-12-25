@@ -781,10 +781,6 @@ const _gs=$("#global-search"); if(_gs) _gs.addEventListener("keydown",e=>{
   stockFilter={q:e.target.value.trim(),cat:"Semua"}; view="stok"; renderApp();
 });
 /* ---------- landing interaktif ---------- */
-$$(".seg-btn").forEach(b=>b.addEventListener("click",()=>{
-  $$(".seg-btn").forEach(x=>x.classList.toggle("on",x===b));
-  const note=$("#float-note-text"); if(note) note.textContent=b.dataset.note;
-}));
 $$(".cat-btn").forEach(b=>b.addEventListener("click",()=>{
   $$(".cat-btn").forEach(x=>x.classList.toggle("on",x===b));
   catalogCat=b.dataset.cat; renderCatalog();

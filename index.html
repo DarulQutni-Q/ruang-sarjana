@@ -12,7 +12,7 @@
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/favicon.png">
 <meta name="theme-color" content="#e3570c">
-<link rel="stylesheet" href="styles.css?v=20261225b">
+<link rel="stylesheet" href="styles.css?v=20261225c">
 </head>
 <body>
 
@@ -41,12 +41,17 @@
       <!-- kartu melayang kiri atas: catatan ketentuan -->
       <aside class="float-card float-note" aria-label="Ketentuan sewa ringkas">
         <span class="pin" aria-hidden="true"></span>
-        <p id="float-note-text">Ambil H-1 mulai 14.00, kembali hari H maks 21.00. Jaminan KTP, SIM, atau deposit.</p>
+        <p class="float-note-title">Ketentuan sewa</p>
+        <ul class="float-note-list">
+          <li><strong>Ambil</strong><span>H-1 mulai 14.00</span></li>
+          <li><strong>Kembali</strong><span>hari H maks 21.00</span></li>
+          <li><strong>Jaminan</strong><span>KTP, SIM, deposit</span></li>
+        </ul>
       </aside>
 
       <!-- kartu melayang kanan atas: jadwal ambil dari data -->
       <aside class="float-card float-schedule" aria-label="Jadwal ambil dan kembali">
-        <div class="float-head"><strong>Jadwal sewa</strong><span>Hari ini</span></div>
+        <div class="float-head"><strong>Jadwal sewa</strong><span>contoh</span></div>
         <div id="hero-schedule"></div>
       </aside>
 
@@ -54,11 +59,6 @@
         <span class="hero-logo" aria-hidden="true"><img src="assets/logo-mark.png" alt=""></span>
         <h1 id="hero-title">Aman lulusnya.<br><span class="hero-grey">Tenang prosesnya.</span></h1>
         <p class="hero-sentence">Sewa perlengkapan wisuda, cetak, sablon, dan konveksi di satu tempat dekat UNIMAL.</p>
-        <div class="segmented" role="tablist" aria-label="Ketentuan sewa">
-          <button type="button" class="seg-btn on" data-note="Ambil H-1 mulai 14.00, kembali hari H maks 21.00. Jaminan KTP, SIM, atau deposit.">Ambil H-1, 14.00</button>
-          <button type="button" class="seg-btn" data-note="Kembali hari H setelah pemakaian, batas maksimal jam 21.00. Tanpa perlu dicuci, laundry urusan kami.">Kembali maks 21.00</button>
-          <button type="button" class="seg-btn" data-note="Jaminan KTP atau SIM yang masih berlaku, atau deposit sebesar 3 kali harga sewa.">Jaminan KTP/SIM/deposit</button>
-        </div>
         <div class="hero-actions">
           <a class="btn btn-accent" href="https://wa.me/6282173916066?text=Halo%20Ruang%20Sarjana%2C%20saya%20mau%20tanya%20ketersediaan%20barang%20sewa." target="_blank" rel="noopener">Chat WhatsApp CS</a>
           <a class="btn btn-outline" href="#katalog">Lihat katalog</a>
@@ -67,7 +67,7 @@
 
       <!-- kartu melayang kiri bawah: stok tersedia dari data -->
       <aside class="float-card float-stock" aria-label="Stok tersedia">
-        <div class="float-head"><strong>Stok tersedia</strong><span>Diperbarui toko</span></div>
+        <div class="float-head"><strong>Stok tersedia</strong><span>contoh</span></div>
         <div id="hero-stock"></div>
       </aside>
     </section>
@@ -271,6 +271,6 @@
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-<script src="app.js?v=20261225b"></script>
+<script src="app.js?v=20261225c"></script>
 </body>
 </html>
