@@ -394,3 +394,67 @@ tbody tr:last-child td{border-bottom:none}
   .seg-btn{flex:1;padding:7px 6px;font-size:11.5px}
   .login-card{padding:28px 22px}
 }
+
+/* ===== v4: full-bleed, hover kalem, anti kartu slop ===== */
+body{background:var(--white)}
+#landing{padding:0;background:var(--white)}
+.topbar{max-width:1240px;margin:0 auto;padding:20px 40px}
+.hero{margin:0;border-radius:0;min-height:calc(100svh - 76px);padding:64px 24px 88px}
+.section{max-width:1240px;margin:0 auto;padding:88px 40px 8px}
+.location{max-width:1160px;margin:88px auto 0;background:transparent;border:none;border-top:1px solid var(--line);border-radius:0;padding:64px 0 8px}
+.footer{max-width:1240px;margin:0 auto;padding:56px 40px 44px;border-top:1px solid var(--line-2);margin-top:72px}
+.rules-photo img,.location-photo img{border-radius:10px}
+.float-card{box-shadow:0 10px 30px rgba(20,20,20,.09),0 2px 6px rgba(20,20,20,.05);border-radius:12px}
+.hero-mark{box-shadow:0 8px 24px rgba(20,20,20,.10),0 2px 6px rgba(20,20,20,.05)}
+/* hover: hanya warna/border/underline, tanpa gerak */
+.btn{transition:background-color .18s ease,border-color .18s ease,color .18s ease}
+.btn:hover{transform:none}
+.btn:active,.cat-btn:active,.seg-btn:active{transform:none}
+.float-card{transition:none}
+.float-card:hover{box-shadow:0 10px 30px rgba(20,20,20,.09),0 2px 6px rgba(20,20,20,.05)}
+.channel-tile{transition:border-color .18s ease,background-color .18s ease;box-shadow:none}
+.channel-tile:hover{transform:none;border-color:var(--border-hover);background:var(--paper-2)}
+.topnav a,.topbar-signin{transition:color .18s ease}
+.contact-list a{transition:color .18s ease}
+.pos-item{transition:border-color .18s ease,background-color .18s ease}
+.pos-item:hover:not(:disabled){transform:none;border-color:var(--border-hover);background:var(--paper-2)}
+.js .reveal{transform:none;transition:opacity .5s ease}
+.js .reveal.in{transform:none}
+/* layanan: daftar baris */
+.service-list{border-top:1px solid var(--line)}
+.service-row{display:grid;grid-template-columns:112px minmax(0,1fr) auto;gap:24px;align-items:center;padding:22px 4px;border-bottom:1px solid var(--line-2)}
+.service-row img{width:112px;height:80px;object-fit:cover;border-radius:8px}
+.service-main h3{font-size:17px;letter-spacing:-.01em}
+.service-main p{color:var(--muted);font-size:14px;margin-top:4px;max-width:560px}
+.row-cta{color:var(--accent-dark);font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap;padding:10px 2px}
+.row-cta:hover{text-decoration:underline;text-underline-offset:3px}
+/* katalog: foto + label, tanpa kotak */
+.catalog-grid{gap:28px 20px}
+.catalog-item{background:transparent;border:none;border-radius:0;overflow:visible}
+.catalog-item img{border-radius:8px;aspect-ratio:4/3.2}
+.catalog-item-body{padding:13px 2px 0}
+.catalog-item>a{padding:7px 2px 0}
+.catalog-item>a:hover{text-decoration:underline;text-underline-offset:3px}
+/* cara sewa: baris editorial */
+.steps{display:block;border-top:1px solid var(--line)}
+.steps li{background:transparent;border:none;border-bottom:1px solid var(--line-2);border-radius:0;padding:24px 4px;display:grid;grid-template-columns:64px minmax(0,5fr) minmax(0,7fr);gap:20px;align-items:baseline}
+.step-num{display:block;width:auto;height:auto;border-radius:0;background:none;color:var(--faint);font-family:var(--mono);font-size:13px;font-weight:500;margin:0}
+.steps h3{font-size:17px}
+.steps p{margin:0;font-size:14.5px;max-width:520px}
+@media (max-width:900px){
+  #landing{padding:0}
+  .topbar{padding:16px 20px}
+  .hero{margin:0;min-height:0;padding:48px 20px 40px}
+  .section{padding:60px 20px 4px}
+  .location{margin:60px 20px 0;padding:44px 0 4px}
+  .footer{padding:40px 20px 36px;margin-top:52px}
+  .service-row{grid-template-columns:84px minmax(0,1fr);gap:16px;padding:18px 2px}
+  .service-row img{width:84px;height:64px}
+  .row-cta{grid-column:2;padding:4px 0}
+  .steps li{grid-template-columns:44px minmax(0,1fr);gap:6px 14px;padding:20px 2px}
+  .steps p{grid-column:2}
+}
+@media (max-width:560px){
+  .catalog-grid{gap:22px 14px}
+  .service-main h3{font-size:15.5px}
+}

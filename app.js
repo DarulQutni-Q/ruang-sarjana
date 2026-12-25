@@ -782,7 +782,7 @@ $$(".cat-btn").forEach(b=>b.addEventListener("click",()=>{
   const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
   const fine=matchMedia("(pointer: fine)").matches;
   if(reduce||!fine) return;
-  const cards=$$(".float-card",hero).map((el,i)=>({el,depth:[10,14,8,12][i]||10,rot:parseFloat(getComputedStyle(el).getPropertyValue("--rot"))||[-3,3,1.5,-2][i]||0}));
+  const cards=$$(".float-card",hero).map((el,i)=>({el,depth:[4,5,3,4][i]||10,rot:parseFloat(getComputedStyle(el).getPropertyValue("--rot"))||[-3,3,1.5,-2][i]||0}));
   let raf=null;
   hero.addEventListener("mousemove",e=>{
     if(innerWidth<=900) return;
