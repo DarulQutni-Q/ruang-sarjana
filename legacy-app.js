@@ -156,53 +156,10 @@ function avatar(name){
   return `<span class="avatar" aria-hidden="true">${esc(ini)}</span>`;
 }
 
-/* ---------- landing catalog ---------- */
-function renderCatalog(){
-  const pool = db.products.filter(p=>catalogCat==="Semua"||p.cat===catalogCat);
-  const groups = new Map();
-  pool.forEach(p=>{ if(!groups.has(p.name)) groups.set(p.name,[]); groups.get(p.name).push(p); });
-  const featured = [];
-  for(let i=0; featured.length<8; i++){
-    let added=false;
-    for(const g of groups.values()){ if(g[i] && featured.length<8){ featured.push(g[i]); added=true; } }
-    if(!added) break;
-  }
-  $("#catalog-grid").innerHTML = featured.map(p=>{
-    const avail = availableNow(p);
-    const ok = avail===null || avail>0;
-    const text = encodeURIComponent(`Halo Ruang Sarjana, saya mau tanya ${p.name} ukuran ${p.size}. Masih tersedia?`);
-    return `<article class="catalog-item">
-      <img src="${productPhoto(p)}" alt="${esc(p.name)} di toko Ruang Sarjana" loading="lazy">
-      <div class="catalog-item-body">
-        <h3>${esc(p.name)}</h3>
-        <p class="catalog-meta">Ukuran ${esc(p.size)} · ${esc(p.cat)}</p>
-        <p class="catalog-status ${ok?"ok":"out"}">${ok ? (avail===null?"Tersedia":`Tersedia ${avail} ${esc(p.unit)}`) : "Sedang habis, tanya jadwal kosong"}</p>
-      </div>
-      <a href="https://wa.me/6282173916066?text=${text}" target="_blank" rel="noopener">Tanya via WhatsApp</a>
-    </article>`;
-  }).join("");
-  const stockEl=$("#hero-stock"), schedEl=$("#hero-schedule");
-  if(stockEl){
-    stockEl.innerHTML = db.products.filter(p=>p.photo).slice(0,3).map(p=>{
-      const avail=availableNow(p);
-      return `<div class="float-row"><span class="float-row-name"><i class="dot-ok" aria-hidden="true"></i>${esc(p.name)} ${esc(p.size)}</span><span class="float-row-num">${avail===null?"Ada":avail+" "+esc(p.unit)}</span></div>`;
-    }).join("");
-  }
-  if(schedEl){
-    const act=activeRentals().slice(0,2);
-    schedEl.innerHTML = act.length ? act.map(r=>{
-      const p=product(r.productId);
-      const label=r.status==="pesan"?"Ambil":"Kembali";
-      const when=r.status==="pesan"?fmtDate(r.pickup)+" 14.00":fmtDate(r.due)+" 21.00";
-      return `<div class="float-sched-row"><span class="float-clock" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><strong>${esc(p.name)} ${esc(p.size)}</strong><small>${label} ${when}</small></span></div>`;
-    }).join("") : '<p class="float-empty">Tidak ada jadwal sewa aktif.</p>';
-  }
-}
-
 /* ---------- app shell ---------- */
 function showLogin(){ $("#landing").hidden=true; $("#app").hidden=true; $("#login").hidden=false; window.scrollTo(0,0); $("#login-pin").value=""; $("#login-error").hidden=true; }
 function enterApp(){ $("#landing").hidden=true; $("#login").hidden=true; $("#app").hidden=false; window.scrollTo(0,0); renderApp(); }
-function exitApp(){ sessionStorage.removeItem("rs-role"); history.replaceState(null,"",location.pathname); $("#app").hidden=true; $("#login").hidden=true; $("#landing").hidden=false; window.scrollTo(0,0); renderCatalog(); }
+function exitApp(){ sessionStorage.removeItem("rs-role"); history.replaceState(null,"",location.pathname); $("#app").hidden=true; $("#login").hidden=true; $("#landing").hidden=false; window.scrollTo(0,0);  }
 function navCounts(){
   return {
     sewa: activeRentals().length,
@@ -774,27 +731,13 @@ function route(){
 addEventListener("hashchange",route);
 $("#reset-demo").addEventListener("click",()=>{
   if(!confirm("Reset semua data contoh demo ke awal?")) return;
-  db=seed(); cart={}; lastReceipt=null; save(); renderApp(); renderCatalog(); toast("Data demo direset.");
+  db=seed(); cart={}; lastReceipt=null; save(); renderApp();  toast("Data demo direset.");
 });
 const _gs=$("#global-search"); if(_gs) _gs.addEventListener("keydown",e=>{
   if(e.key!=="Enter") return;
   stockFilter={q:e.target.value.trim(),cat:"Semua"}; view="stok"; renderApp();
 });
-/* ---------- landing interaktif ---------- */
-$$(".cat-btn").forEach(b=>b.addEventListener("click",()=>{
-  $$(".cat-btn").forEach(x=>x.classList.toggle("on",x===b));
-  catalogCat=b.dataset.cat; renderCatalog();
-}));
-(function(){
-  const els=$$(".reveal"); if(!els.length) return;
-  if(matchMedia("(prefers-reduced-motion: reduce)").matches){ els.forEach(e=>e.classList.add("in")); return; }
-  const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} }),{threshold:.12});
-  els.forEach(e=>io.observe(e));
-})();
-
-const _tb=$("#topbar");
-if(_tb){ const onScroll=()=>_tb.classList.toggle("scrolled",scrollY>8); addEventListener("scroll",onScroll,{passive:true}); onScroll(); }
 const _y=$("#year"); if(_y) _y.textContent=new Date().getFullYear();
 save();
-renderCatalog();
+
 route();
