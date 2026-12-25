@@ -8,12 +8,11 @@
 <meta name="description" content="Ruang Sarjana, Blang Pulo dekat Universitas Malikussaleh. Sewa perlengkapan wisuda, percetakan dan sablon, konveksi, selempang dan nametag.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <meta name="theme-color" content="#e3570c">
-<link rel="stylesheet" href="legacy.css">
-  <script type="module" crossorigin src="./assets/index-Daw2KBgY.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-Dl7a8w4O.css">
+  <script type="module" crossorigin src="./assets/index-CtMMjlq6.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-B8YWyWGW.css">
 </head>
 <body>
 <div id="landing"></div>
@@ -70,6 +69,24 @@
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 
-<script src="legacy-app.js"></script>
+<script>
+/* Sistem internal hanya dimuat saat alamat karyawan dibuka,
+   supaya pengunjung landing tidak ikut mengunduhnya. */
+(function () {
+  var loaded = false;
+  function loadLegacy() {
+    if (loaded || location.hash !== '#karyawan') return;
+    loaded = true;
+    var css = document.createElement('link');
+    css.rel = 'stylesheet'; css.href = 'legacy.css';
+    document.head.appendChild(css);
+    var js = document.createElement('script');
+    js.src = 'legacy-app.js';
+    document.body.appendChild(js);
+  }
+  addEventListener('hashchange', loadLegacy);
+  loadLegacy();
+})();
+</script>
 </body>
 </html>
